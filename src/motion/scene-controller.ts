@@ -182,15 +182,14 @@ function closing(root: HTMLElement) {
   });
   titleReveal(banner.querySelector('h2')!, timeline, 0.4);
   depth(banner.querySelector('img')!, banner);
-  for (const panel of elements(root, '#contact [data-panel]')) {
-    sequence(panel)
-      .from(panel, { y: 64, rotation: 4, scale: 0.95, opacity: 0, transformOrigin: 'right bottom' })
-      .from(
-        elements(panel, 'form > *'),
-        { y: 22, opacity: 0, stagger: 0.075, duration: 0.58 },
-        0.24
-      );
-  }
+  // Keep the entire form usable even when a scroll animation is interrupted.
+  const panel = root.querySelector<HTMLElement>('#contact [data-panel]')!;
+  sequence(panel).from(panel, {
+    y: 28,
+    rotation: 1.5,
+    transformOrigin: 'right bottom',
+    clearProps: 'transform,transformOrigin',
+  });
   const footer = root.querySelector('footer')!;
   sequence(footer)
     .from(elements(footer, '[data-footer-links] > *'), { y: 30, opacity: 0, stagger: 0.1 })

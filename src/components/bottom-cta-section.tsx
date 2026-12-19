@@ -22,16 +22,16 @@ export default function BottomCtaSection({
             decoding="async"
             src={CTA_DOCTOR_IMAGE}
             alt="Smiling young doctor wearing a white lab coat and red stethoscope"
-            className="absolute inset-0 w-full h-full object-cover object-[24%_18%] sm:object-[20%_18%]"
+            className="absolute inset-0 w-full h-full object-cover object-left-top lg:object-[20%_18%]"
           />
 
           <div
-            className="absolute inset-0 bg-gradient-to-r from-[#5c787e]/68 via-[#76969f]/16 to-[#8eadb7]/46 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-r from-[#193b43]/70 via-[#29454b]/20 to-transparent lg:from-[#5c787e]/68 lg:via-[#76969f]/16 lg:to-[#8eadb7]/46 pointer-events-none"
             aria-hidden="true"
           />
 
-          <div className="relative z-10 flex items-center px-8 sm:px-12 lg:px-14 py-14 lg:py-16 lg:w-[50%]">
-            <h2 className="font-display text-[38px] sm:text-[48px] lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.08] text-white drop-shadow-[0_2px_10px_rgba(14,42,46,0.26)] max-w-[300px]">
+          <div className="relative z-10 flex items-center px-6 sm:px-9 lg:px-14 py-14 lg:py-16 lg:w-[50%]">
+            <h2 className="font-display text-[clamp(30px,8.65vw,38px)] sm:text-[42px] lg:text-[54px] font-normal tracking-[-0.025em] leading-[1.08] text-white drop-shadow-[0_2px_10px_rgba(14,42,46,0.26)] max-w-[300px]">
               Receive
               <br />
               the love
@@ -45,9 +45,9 @@ export default function BottomCtaSection({
 
         <div
           data-panel
-          className="hidden lg:block absolute top-0 right-[8%] xl:right-[9%] z-20 w-[445px] xl:w-[465px] h-[488px]"
+          className="relative z-20 -mt-24 sm:-mt-28 mx-auto w-[96%] max-w-[520px] lg:absolute lg:mt-0 lg:top-0 lg:right-[8%] xl:right-[9%] lg:w-[445px] xl:w-[465px]"
         >
-          <div className="relative h-full px-8 pt-[72px] pb-10 flex flex-col justify-end">
+          <div className="relative flex flex-col justify-end px-[9.5%] pt-[72px] pb-10 lg:min-h-[488px] lg:px-11">
             <svg
               viewBox="0 0 460 472"
               className="absolute inset-0 w-full h-full pointer-events-none"
@@ -90,7 +90,7 @@ export default function BottomCtaSection({
               />
             </svg>
 
-            <div className="relative z-10 px-3">
+            <div className="relative z-10">
               <AppointmentForm
                 formId="footer-booking-form"
                 selectedDepartment={selectedDepartment}
@@ -98,17 +98,6 @@ export default function BottomCtaSection({
               />
             </div>
           </div>
-        </div>
-
-        <div
-          data-panel
-          className="lg:hidden relative z-20 -mt-10 mx-2 sm:mx-6 rounded-[30px] border-[7px] border-canvas bg-gradient-to-b from-[#194248] via-[#1f4c52] to-[#23535a] p-6 sm:p-8 shadow-[inset_0_4px_14px_rgba(7,25,29,0.46)]"
-        >
-          <AppointmentForm
-            formId="footer-booking-form-mobile"
-            selectedDepartment={selectedDepartment}
-            onSuccess={onBookingSuccess}
-          />
         </div>
       </div>
     </section>

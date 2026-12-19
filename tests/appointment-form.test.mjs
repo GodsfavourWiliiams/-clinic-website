@@ -18,7 +18,14 @@ test('hero and contact forms mark individual errors without adding content', asy
   await hydrate();
   await until(() => document.querySelector('input[type=date]').min);
   const forms = [...document.forms];
-  assert.equal(forms.length, 4);
+  assert.equal(forms.length, 3);
+  const contact = document.querySelector('#contact [data-panel]');
+  assert.equal(document.querySelectorAll('#contact form').length, 1);
+  assert.ok(contact.querySelector('svg[viewBox="0 0 460 472"]'));
+  assert.equal(
+    contact.querySelector('button[type="submit"]').textContent.trim(),
+    'Book Appointment'
+  );
 
   for (const form of forms) {
     const [name, email, date] = form.querySelectorAll('input');
@@ -48,6 +55,9 @@ test('hero and contact forms mark individual errors without adding content', asy
     submit.click();
     await until(() => !form.isConnected);
   }
-  assert.equal(JSON.parse(window.localStorage.getItem('medicare_plus_appointments')).length, 4);
+  assert.equal(
+    JSON.parse(window.localStorage.getItem('medicare_plus_appointments')).length,
+    forms.length
+  );
   assert.deepEqual(errors, []);
 });

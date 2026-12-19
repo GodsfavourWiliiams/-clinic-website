@@ -10,6 +10,11 @@ const BAND_TOP_PATH = 'M 38,0 L 1162,0 Q 1200,0 1197,38 L 1176,320 L 24,320 L 3,
 const BAND_BOTTOM_PATH =
   'M 38,0 L 1162,0 Q 1200,0 1197,38 L 1178,282 Q 1175,320 1138,320 L 62,320 Q 25,320 22,282 L 3,38 Q 0,0 38,0 Z';
 
+// The shorter phone rows need a wider corner radius and inset in the same SVG viewBox.
+const MOBILE_BAND_TOP = 'M 82,0 H 1118 Q 1198,0 1192,40 L 1150,320 H 50 L 8,40 Q 2,0 82,0 Z';
+const MOBILE_BAND_BOTTOM =
+  'M 82,0 H 1118 Q 1198,0 1192,40 L 1156,280 Q 1150,320 1074,320 H 126 Q 50,320 44,280 L 8,40 Q 2,0 82,0 Z';
+
 function HexagonOverlay({ align }: { align: 'left' | 'right' }) {
   const id = useId();
   return (
@@ -81,6 +86,7 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
             const isDark = service.theme === 'dark';
             const isImageLeft = service.layout === 'image-left';
             const isLast = index === SERVICES.length - 1;
+            const mobilePath = isLast ? MOBILE_BAND_BOTTOM : MOBILE_BAND_TOP;
             const gradientId = `svc-grad-${service.id}`;
 
             return (
@@ -101,13 +107,13 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                   'group relative w-full cursor-pointer overflow-hidden',
                   'transition-[filter,transform] duration-200 ease-out hover:brightness-[1.03]',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:z-20',
-                  index > 0 ? '-mt-5 md:mt-0' : '',
+                  index > 0 ? '-mt-4 md:mt-0' : '',
                 ].join(' ')}
               >
                 <svg
                   viewBox="0 0 1200 320"
                   preserveAspectRatio="none"
-                  className="hidden md:block absolute inset-0 w-full h-full pointer-events-none"
+                  className="absolute inset-0 w-full h-full pointer-events-none"
                   aria-hidden="true"
                 >
                   <defs>
@@ -126,24 +132,18 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                     )}
                   </defs>
                   <path
+                    className="hidden md:block"
                     d={isLast ? BAND_BOTTOM_PATH : BAND_TOP_PATH}
                     fill={`url(#${gradientId})`}
                   />
+                  <g className="md:hidden">
+                    <path d={mobilePath} fill={`url(#${gradientId})`} />
+                    <path d={mobilePath} fill={isDark ? '#07383d' : '#0c2d4b'} fillOpacity={0.34} />
+                  </g>
                 </svg>
 
                 <div
-                  className={[
-                    'md:hidden absolute inset-0 pointer-events-none rounded-t-[26px] shadow-[0_-6px_18px_rgba(14,42,46,0.12)]',
-                    isLast ? 'rounded-b-[26px]' : '',
-                    isDark
-                      ? 'bg-gradient-to-br from-[#789397] via-[#537277] to-[#3a5e63]'
-                      : 'bg-gradient-to-br from-[#7895a3] via-[#88a2af] to-[#658493]',
-                  ].join(' ')}
-                  aria-hidden="true"
-                />
-
-                <div
-                  className="hidden md:block absolute inset-0 pointer-events-none"
+                  className="absolute inset-0 pointer-events-none"
                   style={{
                     clipPath: isLast
                       ? 'polygon(0.5% 0%, 99.5% 0%, 98.1% 100%, 1.9% 100%)'
@@ -155,26 +155,26 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
 
                 <div
                   className={[
-                    'relative z-10 grid grid-cols-1 md:grid-cols-12 items-stretch',
-                    'px-5 sm:px-8 md:px-11 lg:px-14',
+                    'relative z-10 grid grid-cols-12 items-stretch min-h-[196px] sm:min-h-[248px]',
+                    'px-[6%] pt-3.5 pb-4 sm:pt-5 md:px-11 lg:px-14',
                     isLast
-                      ? 'pt-5 pb-6 md:pt-5 md:pb-5 min-h-[280px] md:h-[296px] lg:h-[312px]'
-                      : 'pt-5 pb-10 md:pt-5 md:pb-0 min-h-[280px] md:h-[292px] lg:h-[308px]',
-                    'gap-5 md:gap-8 lg:gap-12',
+                      ? 'md:pb-5 md:h-[296px] lg:h-[312px]'
+                      : 'md:pb-0 md:h-[292px] lg:h-[308px]',
+                    'gap-3.5 sm:gap-6 md:gap-8 lg:gap-12',
                   ].join(' ')}
                 >
                   <div
                     className={[
-                      'md:col-span-5 flex items-end',
-                      isImageLeft ? 'md:order-1' : 'md:order-2',
+                      'col-span-5 flex items-end',
+                      isImageLeft ? 'order-1' : 'order-2',
                     ].join(' ')}
                   >
                     <div
                       className={[
-                        'w-full h-[210px] sm:h-[240px] md:h-full overflow-hidden bg-[#d4e3e7] shadow-[0_6px_22px_rgba(14,42,46,0.14)]',
+                        'relative w-full h-full overflow-hidden bg-[#d4e3e7] shadow-[0_6px_22px_rgba(14,42,46,0.14)]',
                         isLast
-                          ? 'rounded-[20px] md:rounded-[22px]'
-                          : 'rounded-t-[20px] md:rounded-t-[22px] rounded-b-[16px] md:rounded-b-none',
+                          ? 'rounded-[14px] sm:rounded-[22px]'
+                          : 'rounded-t-[14px] sm:rounded-t-[22px]',
                       ].join(' ')}
                     >
                       <img
@@ -182,24 +182,24 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                         decoding="async"
                         src={service.image}
                         alt={service.imageAlt}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                        className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                       />
                     </div>
                   </div>
 
                   <div
                     className={[
-                      'md:col-span-7 flex flex-col justify-center text-white',
-                      isLast ? 'pb-2 md:pb-0' : 'pb-6 md:pb-4',
+                      'col-span-7 flex flex-col justify-center py-2 md:py-0 text-white',
+                      isLast ? '' : 'md:pb-4',
                       isImageLeft
-                        ? 'md:order-2 md:pl-8 lg:pl-16 xl:pl-24'
-                        : 'md:order-1 md:pr-8 lg:pr-14 md:pl-4 lg:pl-8',
+                        ? 'order-2 md:pl-8 lg:pl-16 xl:pl-24'
+                        : 'order-1 md:pr-8 lg:pr-14 md:pl-4 lg:pl-8',
                     ].join(' ')}
                   >
-                    <h3 className="font-display text-[28px] sm:text-[34px] lg:text-[40px] font-normal tracking-[-0.02em] leading-[1.12] text-white">
+                    <h3 className="font-display text-[clamp(19px,5.4vw,30px)] sm:text-[34px] lg:text-[40px] font-normal tracking-[-0.02em] leading-[1.12] text-white">
                       {service.title}
                     </h3>
-                    <p className="mt-3 sm:mt-4 text-[14.5px] sm:text-[15.5px] lg:text-[16.5px] leading-[1.58] text-white/90 max-w-[360px]">
+                    <p className="mt-2 sm:mt-4 text-[clamp(13px,3.5vw,15px)] sm:text-[15.5px] lg:text-[16.5px] leading-[1.45] sm:leading-[1.58] text-white md:text-white/90 max-w-[360px]">
                       {service.description}
                     </p>
                   </div>
