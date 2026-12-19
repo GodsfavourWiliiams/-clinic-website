@@ -1,3 +1,4 @@
+import { siteName } from './site';
 import danielFoster from '../assets/images/doctors/daniel-foster.jpg';
 import ethanBrooks from '../assets/images/doctors/ethan-brooks.jpg';
 import oliviaBennett from '../assets/images/doctors/olivia-bennett.jpg';
@@ -227,7 +228,7 @@ export const DOCTORS: DoctorItem[] = [
     department: "Women's Health",
     experience: '14 years experience',
     education: 'MD, Columbia University Vagelos College',
-    bio: 'Leads clinical quality across Medicare+ while specializing in comprehensive women’s health, preventive screening, and maternity care.',
+    bio: `Leads clinical quality across ${siteName} while specializing in comprehensive women’s health, preventive screening, and maternity care.`,
     image: oliviaBennett,
     imageAlt: 'Portrait of Dr. Olivia Bennett, Chief Medical Officer',
   },

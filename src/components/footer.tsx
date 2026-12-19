@@ -1,25 +1,24 @@
-import { SERVICES, type ServiceItem } from '../data/clinicData';
-import { SITE_LINKS, type PageKey } from '../data/navigation';
+import { siteName, profiles, contactEmail } from '../data/site';
+import { SERVICES, type ServiceItem } from '../data/clinic-data';
+import { SITE_LINKS } from '../data/navigation';
 
 interface FooterProps {
   onSelectService: (service: ServiceItem) => void;
-  onNavigate: (page: PageKey) => void;
 }
 
-export default function Footer({ onSelectService, onNavigate }: FooterProps) {
+export default function Footer({ onSelectService }: FooterProps) {
   return (
     <footer className="w-full bg-gradient-to-b from-canvas via-[#e4edf1] to-[#98b4c2] pt-14 sm:pt-18 pb-2 sm:pb-3 overflow-hidden">
-      <div className="max-w-[1160px] mx-auto px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-2 sm:grid-cols-[1fr_1fr_1.15fr] gap-10 pb-12 sm:pb-14">
+      <div className="w-[90%] max-w-350 mx-auto">
+        <div
+          data-footer-links
+          className="grid grid-cols-2 sm:grid-cols-[1fr_1fr_1.15fr] gap-10 pb-12 sm:pb-14"
+        >
           <nav aria-label="Footer navigation" className="flex flex-col gap-3">
             {SITE_LINKS.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(item.page);
-                }}
                 className="text-[15.5px] font-normal text-[#1e3539] hover:text-[#0d2226] hover:underline underline-offset-4 transition-colors w-fit"
               >
                 {item.label}
@@ -42,10 +41,10 @@ export default function Footer({ onSelectService, onNavigate }: FooterProps) {
 
           <div className="col-span-2 sm:col-span-1 flex flex-col items-start sm:items-end text-left sm:text-right">
             <a
-              href="mailto:hello@medicareplus.com"
+              href={`mailto:${contactEmail}`}
               className="text-[14px] font-medium text-[#1c353a] hover:underline underline-offset-4"
             >
-              hello@medicareplus.com
+              {contactEmail}
             </a>
             <p className="text-[13.5px] text-[#3f595e] mt-1.5 tabular-nums">
               Mon – Fri &bull; 8:00 AM – 6:00 PM
@@ -53,8 +52,9 @@ export default function Footer({ onSelectService, onNavigate }: FooterProps) {
 
             <div className="flex items-center gap-3 mt-5">
               <a
-                href="#contact"
-                aria-label="Medicare+ on Facebook"
+                href={profiles.facebook}
+                aria-label={`${siteName} on Facebook`}
+                aria-hidden={!profiles.facebook}
                 className="w-9 h-9 rounded-full border border-pine/45 flex items-center justify-center text-pine hover:bg-pine hover:text-white transition-colors"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
@@ -62,8 +62,9 @@ export default function Footer({ onSelectService, onNavigate }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="#contact"
-                aria-label="Medicare+ on X"
+                href={profiles.x}
+                aria-label={`${siteName} on X`}
+                aria-hidden={!profiles.x}
                 className="w-9 h-9 rounded-full border border-pine/45 flex items-center justify-center text-pine hover:bg-pine hover:text-white transition-colors"
               >
                 <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
@@ -71,8 +72,9 @@ export default function Footer({ onSelectService, onNavigate }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="#contact"
-                aria-label="Medicare+ on Instagram"
+                href={profiles.instagram}
+                aria-label={`${siteName} on Instagram`}
+                aria-hidden={!profiles.instagram}
                 className="w-9 h-9 rounded-full border border-pine/45 flex items-center justify-center text-pine hover:bg-pine hover:text-white transition-colors"
               >
                 <svg
@@ -86,19 +88,36 @@ export default function Footer({ onSelectService, onNavigate }: FooterProps) {
                   <circle cx="17.2" cy="6.8" r="0.9" className="fill-current stroke-none" />
                 </svg>
               </a>
+              {profiles.linkedin && (
+                <a
+                  href={profiles.linkedin}
+                  aria-label={`${siteName} on LinkedIn`}
+                  className="w-9 h-9 rounded-full border border-pine/45 flex items-center justify-center font-bold text-pine hover:bg-pine hover:text-white transition-colors"
+                >
+                  in
+                </a>
+              )}
             </div>
           </div>
         </div>
 
         <div className="pb-2.5 flex items-center justify-end">
-          <p className="text-[11.5px] text-[#3d5458]">©Medicare+. All rights reserved.</p>
+          <p className="text-[11.5px] text-[#3d5458]">©{siteName}. All rights reserved.</p>
         </div>
         <div className="border-t border-pine/25 mb-5 sm:mb-6" />
       </div>
 
-      <div className="w-full px-2 sm:px-4 select-none" aria-hidden="true">
-        <p className="font-display font-bold uppercase text-center text-[#2c5055] leading-[0.82] tracking-[-0.04em] text-[clamp(3.1rem,14.2vw,13rem)] whitespace-nowrap">
-          MEDICARE+
+      <div className="w-[90%] max-w-350 mx-auto select-none @container" aria-hidden="true">
+        <p
+          data-wordmark
+          className="font-display font-bold uppercase text-center text-[#2c5055] leading-[0.9] tracking-[-0.04em] whitespace-pre"
+          style={{ fontSize: `min(${Math.min(15.3, 125 / siteName.length)}cqw, 13rem)` }}
+        >
+          {Array.from(siteName.toUpperCase(), (letter, i) => (
+            <span key={i} className="inline-block">
+              {letter}
+            </span>
+          ))}
         </p>
       </div>
     </footer>

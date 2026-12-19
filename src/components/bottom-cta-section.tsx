@@ -1,5 +1,5 @@
-import { CTA_DOCTOR_IMAGE, type AppointmentRecord } from '../data/clinicData';
-import AppointmentForm from './AppointmentForm';
+import { CTA_DOCTOR_IMAGE, type AppointmentRecord } from '../data/clinic-data';
+import AppointmentForm from './appointment-form';
 
 interface BottomCtaSectionProps {
   selectedDepartment?: string;
@@ -13,8 +13,13 @@ export default function BottomCtaSection({
   return (
     <section id="contact" className="px-4 sm:px-8 lg:px-14 pt-14 pb-20 sm:pt-18 sm:pb-24 bg-canvas">
       <div className="max-w-[1320px] mx-auto relative lg:pt-[98px]">
-        <div className="relative rounded-[34px] overflow-hidden bg-[#9ab8c2] min-h-[380px] sm:min-h-[420px] lg:h-[444px] flex flex-col lg:flex-row items-stretch">
+        <div
+          data-banner
+          className="relative rounded-[34px] overflow-hidden bg-[#9ab8c2] min-h-[380px] sm:min-h-[420px] lg:h-[444px] flex flex-col lg:flex-row items-stretch"
+        >
           <img
+            loading="lazy"
+            decoding="async"
             src={CTA_DOCTOR_IMAGE}
             alt="Smiling young doctor wearing a white lab coat and red stethoscope"
             className="absolute inset-0 w-full h-full object-cover object-[24%_18%] sm:object-[20%_18%]"
@@ -38,7 +43,10 @@ export default function BottomCtaSection({
           <div className="hidden lg:block lg:w-[50%]" aria-hidden="true" />
         </div>
 
-        <div className="hidden lg:block absolute top-0 right-[8%] xl:right-[9%] z-20 w-[445px] xl:w-[465px] h-[488px]">
+        <div
+          data-panel
+          className="hidden lg:block absolute top-0 right-[8%] xl:right-[9%] z-20 w-[445px] xl:w-[465px] h-[488px]"
+        >
           <div className="relative h-full px-8 pt-[72px] pb-10 flex flex-col justify-end">
             <svg
               viewBox="0 0 460 472"
@@ -92,7 +100,10 @@ export default function BottomCtaSection({
           </div>
         </div>
 
-        <div className="lg:hidden relative z-20 -mt-10 mx-2 sm:mx-6 rounded-[30px] border-[7px] border-canvas bg-gradient-to-b from-[#194248] via-[#1f4c52] to-[#23535a] p-6 sm:p-8 shadow-[inset_0_4px_14px_rgba(7,25,29,0.46)]">
+        <div
+          data-panel
+          className="lg:hidden relative z-20 -mt-10 mx-2 sm:mx-6 rounded-[30px] border-[7px] border-canvas bg-gradient-to-b from-[#194248] via-[#1f4c52] to-[#23535a] p-6 sm:p-8 shadow-[inset_0_4px_14px_rgba(7,25,29,0.46)]"
+        >
           <AppointmentForm
             formId="footer-booking-form-mobile"
             selectedDepartment={selectedDepartment}

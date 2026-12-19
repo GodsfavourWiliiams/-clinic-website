@@ -1,7 +1,11 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { dialogMotion, overlayMotion } from '../motion/transitions';
+import { useMotionAllowed } from '../motion/preferences';
+import { siteName } from '../data/site';
 import { ArrowUpRight, Play, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { DOCTORS, HERO_IMAGE } from '../data/clinicData';
-import ClinicStats from './ClinicStats';
+import { DOCTORS, HERO_IMAGE } from '../data/clinic-data';
+import ClinicStats from './clinic-stats';
 
 interface WhoWeAreSectionProps {
   onBookClick: () => void;
@@ -11,6 +15,7 @@ const PEBBLE_VIDEO_CARD =
   'M 58,8 C 26,6 10,28 8,64 L 6,132 C 5,168 25,188 60,189 L 138,189 C 184,189 212,162 212,116 L 210,74 C 208,36 188,22 152,18 Z';
 
 export default function WhoWeAreSection({ onBookClick }: WhoWeAreSectionProps) {
+  const enabled = useMotionAllowed();
   const [showIntroModal, setShowIntroModal] = useState(false);
 
   useEffect(() => {
@@ -29,7 +34,10 @@ export default function WhoWeAreSection({ onBookClick }: WhoWeAreSectionProps) {
 
         <div className="flex flex-col justify-between gap-12 sm:gap-16">
           <div className="flex items-start justify-between gap-4">
-            <h2 className="font-display text-[36px] sm:text-[46px] lg:text-[50px] font-normal tracking-[-0.025em] leading-[1.08] text-[#171f21] text-balance max-w-[420px]">
+            <h2
+              data-heading
+              className="font-display text-[36px] sm:text-[46px] lg:text-[50px] font-normal tracking-[-0.025em] leading-[1.08] text-[#171f21] text-balance max-w-[420px]"
+            >
               Caring Beyond
               <br />
               Treatment
@@ -43,6 +51,7 @@ export default function WhoWeAreSection({ onBookClick }: WhoWeAreSectionProps) {
             <button
               type="button"
               onClick={() => setShowIntroModal(true)}
+              data-clinic-card
               aria-label="Watch clinic introduction"
               className="group relative w-[205px] h-[186px] shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine rounded-[36px]"
             >
@@ -102,7 +111,7 @@ export default function WhoWeAreSection({ onBookClick }: WhoWeAreSectionProps) {
               </span>
             </button>
 
-            <div className="flex flex-col items-start gap-6 max-w-[390px]">
+            <div data-copy className="flex flex-col items-start gap-6 max-w-[390px]">
               <p className="text-[15.5px] leading-[1.65] text-[#2f3d40]">
                 We combine medical expertise with a patient-first philosophy, delivering preventive,
                 diagnostic, and specialized healthcare through a seamless and welcoming experience.
@@ -123,67 +132,74 @@ export default function WhoWeAreSection({ onBookClick }: WhoWeAreSectionProps) {
         </div>
       </div>
 
-      {showIntroModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0d2428]/60 backdrop-blur-sm animate-story-fade"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Inside Medicare+ Clinic Overview"
-          onClick={() => setShowIntroModal(false)}
-        >
-          <div
-            className="relative w-full max-w-[680px] rounded-[28px] bg-canvas shadow-[0_24px_70px_rgba(12,38,42,0.3)] overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+      <AnimatePresence>
+        {showIntroModal && (
+          <motion.div
+            data-lenis-prevent
+            {...overlayMotion(enabled)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0d2428]/60 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Inside ${siteName} Clinic Overview`}
+            onClick={() => setShowIntroModal(false)}
           >
-            <button
-              type="button"
-              onClick={() => setShowIntroModal(false)}
-              aria-label="Close clinic overview"
-              className="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/90 text-pine hover:bg-white shadow-sm cursor-pointer"
+            <motion.div
+              {...dialogMotion(enabled)}
+              className="relative w-full max-w-[680px] max-h-[90svh] overflow-y-auto rounded-[28px] bg-canvas shadow-[0_24px_70px_rgba(12,38,42,0.3)] overflow-x-hidden"
+              onClick={(e) => e.stopPropagation()}
             >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="relative h-64 sm:h-72 bg-[#d4e6ea]">
-              <img
-                src={HERO_IMAGE}
-                alt="Medicare+ physicians greeting a family in the clinic"
-                className="w-full h-full object-cover object-[center_20%]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#123338]/75 via-[#123338]/20 to-transparent" />
-              <div className="absolute bottom-5 left-6 right-6 text-white">
-                <p className="text-[12px] font-medium text-[#d5e9ed] mb-1">
-                  Inside Medicare+ · Patient-First Care
-                </p>
-                <h3 className="font-display text-[26px] sm:text-[30px] font-medium leading-tight">
-                  15+ Years of Calm, Coordinated Care
-                </h3>
-              </div>
-            </div>
-
-            <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <p className="text-[14.5px] leading-relaxed text-[#42585c] max-w-[400px]">
-                More than 40 specialists across primary care, cardiology, pediatrics, and women’s
-                health collaborate under one roof so every visit stays clear, unhurried, and
-                personal.
-              </p>
               <button
                 type="button"
-                onClick={() => {
-                  setShowIntroModal(false);
-                  onBookClick();
-                }}
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#224f55] hover:bg-[#193d42] pl-5 pr-2 py-2 text-[13.5px] font-medium text-white shrink-0 transition-colors cursor-pointer"
+                onClick={() => setShowIntroModal(false)}
+                aria-label="Close clinic overview"
+                className="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/90 text-pine hover:bg-white shadow-sm cursor-pointer"
               >
-                <span>Schedule Visit</span>
-                <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white text-pine">
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </span>
+                <X className="w-4 h-4" />
               </button>
-            </div>
-          </div>
-        </div>
-      )}
+
+              <div className="relative h-64 sm:h-72 bg-[#d4e6ea]">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={HERO_IMAGE}
+                  alt={`${siteName} physicians greeting a family in the clinic`}
+                  className="w-full h-full object-cover object-[center_20%]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#123338]/75 via-[#123338]/20 to-transparent" />
+                <div className="absolute bottom-5 left-6 right-6 text-white">
+                  <p className="text-[12px] font-medium text-[#d5e9ed] mb-1">
+                    Inside {siteName} · Patient-First Care
+                  </p>
+                  <h3 className="font-display text-[26px] sm:text-[30px] font-medium leading-tight">
+                    15+ Years of Calm, Coordinated Care
+                  </h3>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <p className="text-[14.5px] leading-relaxed text-[#42585c] max-w-[400px]">
+                  More than 40 specialists across primary care, cardiology, pediatrics, and women’s
+                  health collaborate under one roof so every visit stays clear, unhurried, and
+                  personal.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowIntroModal(false);
+                    onBookClick();
+                  }}
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#224f55] hover:bg-[#193d42] pl-5 pr-2 py-2 text-[13.5px] font-medium text-white shrink-0 transition-colors cursor-pointer"
+                >
+                  <span>Schedule Visit</span>
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white text-pine">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

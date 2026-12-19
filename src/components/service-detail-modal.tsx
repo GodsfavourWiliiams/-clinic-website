@@ -1,6 +1,10 @@
+import { motion } from 'framer-motion';
+import { dialogMotion, overlayMotion } from '../motion/transitions';
+import { useMotionAllowed } from '../motion/preferences';
+import { siteName } from '../data/site';
 import { ArrowUpRight, Check, Clock, X } from 'lucide-react';
 import { useEffect } from 'react';
-import type { DoctorItem, ServiceItem } from '../data/clinicData';
+import type { DoctorItem, ServiceItem } from '../data/clinic-data';
 
 interface ServiceDetailModalProps {
   detail: ServiceItem | DoctorItem;
@@ -13,6 +17,7 @@ export default function ServiceDetailModal({
   onClose,
   onBookDepartment,
 }: ServiceDetailModalProps) {
+  const enabled = useMotionAllowed();
   const service = 'title' in detail ? detail : null;
   const doctor = 'name' in detail ? detail : null;
 
@@ -25,15 +30,18 @@ export default function ServiceDetailModal({
   }, [onClose]);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0d2428]/55 backdrop-blur-sm animate-story-fade"
+    <motion.div
+      data-lenis-prevent
+      {...overlayMotion(enabled)}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0d2428]/55 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={service?.title ?? doctor?.name}
       onClick={onClose}
     >
-      <div
-        className="relative w-full max-w-[600px] rounded-[26px] bg-canvas shadow-[0_24px_70px_rgba(12,38,42,0.28)] overflow-hidden"
+      <motion.div
+        {...dialogMotion(enabled)}
+        className="relative w-full max-w-[600px] max-h-[90svh] overflow-y-auto rounded-[26px] bg-canvas shadow-[0_24px_70px_rgba(12,38,42,0.28)] overflow-x-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -56,7 +64,7 @@ export default function ServiceDetailModal({
               <div className="absolute inset-0 bg-gradient-to-t from-[#123338]/75 via-[#123338]/20 to-transparent" />
               <div className="absolute bottom-5 left-6 right-6">
                 <p className="text-[12px] font-medium text-[#d5e9ed] mb-1">
-                  Medicare+ Department · Lead: {service.leadDoctor}
+                  {siteName} Department · Lead: {service.leadDoctor}
                 </p>
                 <h3 className="font-display text-[26px] sm:text-[30px] font-semibold text-white leading-tight">
                   {service.title}
@@ -151,7 +159,7 @@ export default function ServiceDetailModal({
             </div>
           </div>
         )}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }

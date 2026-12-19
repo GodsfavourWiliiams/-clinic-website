@@ -1,4 +1,4 @@
-import { CLINIC_STATS } from '../data/clinicData';
+import { CLINIC_STATS } from '../data/clinic-data';
 
 const shapes = {
   top: {
@@ -24,6 +24,7 @@ export default function ClinicStats() {
 
         return (
           <div
+            data-stat
             key={position}
             className={`relative w-full aspect-[220/200] max-w-[215px] ${className}`}
           >
@@ -40,7 +41,8 @@ export default function ClinicStats() {
               <span
                 className={`font-display font-medium tracking-[-0.03em] text-[#182022] leading-none tabular-nums ${middle ? 'text-[36px] sm:text-[44px]' : 'text-[40px] sm:text-[48px]'}`}
               >
-                {value}
+                <span data-number>{parseInt(value, 10)}</span>
+                {value.replace(/^\d+/, '')}
               </span>
               <span className="text-[13px] sm:text-[13.5px] text-[#657578] mt-2">{label}</span>
             </div>

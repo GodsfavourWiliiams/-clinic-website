@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { SERVICES, type ServiceItem } from '../data/clinicData';
+import { SERVICES, type ServiceItem } from '../data/clinic-data';
 
 interface ServicesSectionProps {
   onSelectService: (service: ServiceItem) => void;
@@ -63,7 +63,10 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
     <section id="services" className="px-4 sm:px-8 lg:px-14 py-14 sm:py-20 bg-canvas">
       <div className="max-w-[1260px] mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 mb-9 sm:mb-12 px-2 sm:px-4">
-          <h2 className="font-display text-[34px] sm:text-[44px] lg:text-[48px] font-normal tracking-[-0.025em] leading-[1.09] text-[#172224] text-balance max-w-[490px]">
+          <h2
+            data-heading
+            className="font-display text-[34px] sm:text-[44px] lg:text-[48px] font-normal tracking-[-0.025em] leading-[1.09] text-[#172224] text-balance max-w-[490px]"
+          >
             Complete Healthcare
             <br />
             Under One Roof
@@ -82,6 +85,7 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
 
             return (
               <article
+                data-band={service.layout}
                 key={service.id}
                 onClick={() => onSelectService(service)}
                 role="button"
@@ -174,6 +178,8 @@ export default function ServicesSection({ onSelectService }: ServicesSectionProp
                       ].join(' ')}
                     >
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={service.image}
                         alt={service.imageAlt}
                         className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"

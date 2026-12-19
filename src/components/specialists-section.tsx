@@ -1,5 +1,5 @@
-import type { DoctorItem } from '../data/clinicData';
-import DoctorGrid from './DoctorGrid';
+import type { DoctorItem } from '../data/clinic-data';
+import DoctorGrid from './doctor-grid';
 
 interface SpecialistsSectionProps {
   onSelectDoctor: (doctor: DoctorItem) => void;
@@ -14,7 +14,10 @@ export default function SpecialistsSection({ onSelectDoctor }: SpecialistsSectio
             OUR SPECIALISTS
           </span>
 
-          <h2 className="font-display text-[34px] sm:text-[42px] lg:text-[44px] font-normal tracking-[-0.025em] leading-[1.09] text-[#172c30] sm:text-right text-balance">
+          <h2
+            data-heading
+            className="font-display text-[34px] sm:text-[42px] lg:text-[44px] font-normal tracking-[-0.025em] leading-[1.09] text-[#172c30] sm:text-right text-balance"
+          >
             Meet Our
             <br />
             Medical Experts

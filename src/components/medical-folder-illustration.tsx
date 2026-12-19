@@ -1,11 +1,10 @@
 import danielFoster from '../assets/images/doctors/daniel-foster.jpg';
 import ethanBrooks from '../assets/images/doctors/ethan-brooks.jpg';
 import sophiaReed from '../assets/images/doctors/sophia-reed.jpg';
-import type { StoryItem } from '../data/clinicData';
+import type { StoryItem } from '../data/clinic-data';
 
 interface MedicalFolderIllustrationProps {
   activeStory: StoryItem;
-  isVisible: boolean;
 }
 
 const REPORT_META: Record<
@@ -35,19 +34,13 @@ const REPORT_META: Record<
   },
 };
 
-export default function MedicalFolderIllustration({
-  activeStory,
-  isVisible,
-}: MedicalFolderIllustrationProps) {
+export default function MedicalFolderIllustration({ activeStory }: MedicalFolderIllustrationProps) {
   const report = REPORT_META[activeStory.id] ?? REPORT_META['story-1'];
 
   return (
     <div
-      className={[
-        'relative w-full max-w-[400px] sm:max-w-[420px] h-[305px] sm:h-[330px] mx-auto lg:mx-0 select-none',
-        'transition-all duration-700 ease-out',
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6',
-      ].join(' ')}
+      data-folder
+      className="relative w-full max-w-[400px] sm:max-w-[420px] h-[305px] sm:h-[330px] mx-auto lg:mx-0 select-none"
       aria-hidden="true"
     >
       <div className="absolute left-8 right-6 bottom-1.5 h-5 rounded-full bg-[#173e44]/10 blur-md" />
@@ -61,16 +54,17 @@ export default function MedicalFolderIllustration({
         </svg>
       </div>
 
-      <div
-        className={[
-          'absolute right-6 sm:right-7 top-[52px] sm:top-[56px] transition-all duration-700 delay-200 ease-out',
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10',
-        ].join(' ')}
-      >
+      <div data-sheet className="absolute right-6 sm:right-7 top-[52px] sm:top-[56px]">
         <div className="animate-report-back w-[132px] sm:w-[144px] h-[156px] rounded-[8px] bg-[#fbfafa] border border-[#dce4e5] shadow-[0_8px_20px_rgba(18,52,58,0.12)] p-2.5 overflow-hidden">
           <div className="flex justify-end mb-2">
             <div className="w-11 h-12 rounded-[3px] overflow-hidden border border-[#d6e0e2] bg-[#eef5f6]">
-              <img src={sophiaReed} alt="" className="w-full h-full object-cover object-top" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src={sophiaReed}
+                alt=""
+                className="w-full h-full object-cover object-top"
+              />
             </div>
           </div>
           <div className="space-y-1.5">
@@ -81,12 +75,7 @@ export default function MedicalFolderIllustration({
         </div>
       </div>
 
-      <div
-        className={[
-          'absolute right-[68px] sm:right-[76px] top-[34px] sm:top-[36px] transition-all duration-700 delay-100 ease-out',
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12',
-        ].join(' ')}
-      >
+      <div data-sheet className="absolute right-[68px] sm:right-[76px] top-[34px] sm:top-[36px]">
         <div className="animate-report-mid w-[158px] sm:w-[168px] h-[180px] rounded-[8px] bg-[#fcfcfc] border border-[#d9e2e4] shadow-[0_10px_24px_rgba(18,52,58,0.13)] p-3 overflow-hidden">
           <div className="flex items-start justify-between gap-2 pb-2 border-b border-[#e8eef0]">
             <div className="space-y-1 pt-1">
@@ -95,7 +84,13 @@ export default function MedicalFolderIllustration({
               <div className="h-1 w-12 rounded-full bg-[#dce4e6]" />
             </div>
             <div className="w-11 h-13 rounded-[3px] overflow-hidden border border-[#d4dfe2] bg-[#eef5f6] shrink-0">
-              <img src={danielFoster} alt="" className="w-full h-full object-cover object-top" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src={danielFoster}
+                alt=""
+                className="w-full h-full object-cover object-top"
+              />
             </div>
           </div>
           <div className="mt-2.5 space-y-1.5">
@@ -106,12 +101,7 @@ export default function MedicalFolderIllustration({
         </div>
       </div>
 
-      <div
-        className={[
-          'absolute left-5 sm:left-6 top-2 sm:top-2.5 transition-all duration-700 ease-out',
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-14',
-        ].join(' ')}
-      >
+      <div data-sheet className="absolute left-5 sm:left-6 top-2 sm:top-2.5">
         <div
           key={activeStory.id}
           className="animate-report-front w-[250px] sm:w-[272px] h-[206px] sm:h-[218px] rounded-[8px] bg-[#fbfafa] border border-[#d7e0e2] shadow-[0_14px_30px_rgba(18,52,58,0.14)] px-4 sm:px-4.5 pt-3.5 pb-3 overflow-hidden"
@@ -140,7 +130,13 @@ export default function MedicalFolderIllustration({
             </div>
 
             <div className="w-[54px] h-[66px] sm:w-[58px] sm:h-[70px] rounded-[3px] overflow-hidden border border-[#cbd5d8] bg-[#e9eff1] shrink-0">
-              <img src={report.portrait} alt="" className="w-full h-full object-cover object-top" />
+              <img
+                loading="lazy"
+                decoding="async"
+                src={report.portrait}
+                alt=""
+                className="w-full h-full object-cover object-top"
+              />
             </div>
           </div>
 

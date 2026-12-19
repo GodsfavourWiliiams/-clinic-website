@@ -1,6 +1,8 @@
+import { useAnimate } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
-import type { AppointmentRecord } from '../data/clinicData';
+import { useEffect, useState, type FormEvent } from 'react';
+import type { AppointmentRecord } from '../data/clinic-data';
+import { useMotionAllowed } from '../motion/preferences';
 
 interface AppointmentFormProps {
   formId: string;
@@ -18,30 +20,56 @@ export default function AppointmentForm({
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [date, setDate] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [showErrors, setShowErrors] = useState(false);
+  const [form, animate] = useAnimate<HTMLFormElement>();
+  const motionAllowed = useMotionAllowed();
   const [submittedRecord, setSubmittedRecord] = useState<AppointmentRecord | null>(null);
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const [todayStr, setTodayStr] = useState<string>();
+  useEffect(() => {
+    const today = new Date();
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    setTodayStr(today.toISOString().slice(0, 10));
+  }, []);
 
-  const handleSubmit = (e: FormEvent) => {
+  const trimmedName = fullName.trim();
+  const trimmedEmail = email.trim();
+  const errors = {
+    name: trimmedName.length < 2 ? 'Enter your full name.' : undefined,
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)
+      ? undefined
+      : 'Enter a valid email address.',
+    date: !date || (todayStr && date < todayStr) ? 'Select today or a future date.' : undefined,
+  };
+
+  function validation(field: keyof typeof errors) {
+    const message = showErrors ? errors[field] : undefined;
+    return {
+      required: true,
+      'aria-invalid': message ? true : undefined,
+      'aria-description': message,
+    };
+  }
+
+  function highlightInvalidFields() {
+    if (!form.current) return;
+    const invalid = form.current.querySelectorAll<HTMLInputElement>('input[aria-invalid="true"]');
+    invalid[0]?.focus();
+    if (motionAllowed && invalid.length) {
+      animate(invalid, { x: [0, -5, 5, -4, 4, -2, 2, 0] }, { duration: 0.36, ease: 'easeOut' });
+    }
+  }
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const trimmedName = fullName.trim();
-    const trimmedEmail = email.trim();
-
-    if (trimmedName.length < 2) {
-      setError('Please enter your full name.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-    if (!date) {
-      setError('Please select a preferred appointment date.');
+    if (Object.values(errors).some(Boolean)) {
+      setShowErrors(true);
+      // Focus after React has applied the field descriptions, including on repeat submissions.
+      requestAnimationFrame(highlightInvalidFields);
       return;
     }
 
-    setError(null);
+    setShowErrors(false);
     const record: AppointmentRecord = {
       id: `${Date.now()}`,
       fullName: trimmedName,
@@ -59,7 +87,7 @@ export default function AppointmentForm({
   };
 
   const insetInputClass =
-    'w-full h-[48px] rounded-[11px] bg-[#366268] px-4 text-[14px] text-white placeholder:text-[#cfe1e4]/75 border border-transparent focus:outline-none focus:border-[#85b2c2]/80 transition-colors duration-150';
+    'w-full h-[48px] rounded-[11px] bg-[#366268] px-4 text-[14px] text-white placeholder:text-[#cfe1e4]/75 border border-transparent focus:outline-none focus:border-[#85b2c2]/80 aria-[invalid=true]:border-red-400 aria-[invalid=true]:focus:border-red-400 aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-400 aria-[invalid=true]:focus:ring-2 transition-colors duration-150';
 
   if (submittedRecord) {
     const formattedDate = new Date(`${submittedRecord.date}T12:00:00`).toLocaleDateString('en-US', {
@@ -95,7 +123,12 @@ export default function AppointmentForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className={compact ? 'space-y-3.5' : 'space-y-4'}>
+    <form
+      ref={form}
+      onSubmit={handleSubmit}
+      noValidate
+      className={compact ? 'space-y-3.5' : 'space-y-4'}
+    >
       {selectedDepartment && (
         <div className="flex items-center justify-between text-[12px] text-[#cfe5e8] pb-0.5">
           <span>Selected: {selectedDepartment}</span>
@@ -113,10 +146,8 @@ export default function AppointmentForm({
           id={`${formId}-name`}
           type="text"
           value={fullName}
-          onChange={(e) => {
-            setFullName(e.target.value);
-            if (error) setError(null);
-          }}
+          onChange={(e) => setFullName(e.target.value)}
+          {...validation('name')}
           placeholder="Enter your full name"
           autoComplete="name"
           className={insetInputClass}
@@ -134,10 +165,8 @@ export default function AppointmentForm({
           id={`${formId}-email`}
           type="email"
           value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (error) setError(null);
-          }}
+          onChange={(e) => setEmail(e.target.value)}
+          {...validation('email')}
           placeholder="Enter your email address"
           autoComplete="email"
           className={insetInputClass}
@@ -156,19 +185,11 @@ export default function AppointmentForm({
           type="date"
           min={todayStr}
           value={date}
-          onChange={(e) => {
-            setDate(e.target.value);
-            if (error) setError(null);
-          }}
+          onChange={(e) => setDate(e.target.value)}
+          {...validation('date')}
           className={`dark-date-input ${insetInputClass}`}
         />
       </div>
-
-      {error && (
-        <p role="alert" className="text-[12.5px] font-medium text-[#ffd2cb]">
-          {error}
-        </p>
-      )}
 
       <button
         type="submit"
