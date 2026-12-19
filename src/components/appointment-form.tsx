@@ -87,7 +87,7 @@ export default function AppointmentForm({
   };
 
   const insetInputClass =
-    'w-full h-[48px] rounded-[11px] bg-[#366268] px-4 text-[14px] text-white placeholder:text-[#cfe1e4]/75 border border-transparent focus:outline-none focus:border-[#85b2c2]/80 aria-[invalid=true]:border-red-400 aria-[invalid=true]:focus:border-red-400 aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-400 aria-[invalid=true]:focus:ring-2 transition-colors duration-150';
+    'w-full h-[48px] rounded-[11px] bg-[#366268] px-4 text-[14px] text-white placeholder:text-[#cfe1e4]/75 border border-transparent focus:outline-none focus:border-[#85b2c2]/80 aria-[invalid=true]:border-red-400 aria-[invalid=true]:focus:border-red-400 aria-[invalid=true]:ring-1 aria-[invalid=true]:ring-red-400 aria-[invalid=true]:focus:ring-2 transition-[border-color,box-shadow] duration-150';
 
   if (submittedRecord) {
     const formattedDate = new Date(`${submittedRecord.date}T12:00:00`).toLocaleDateString('en-US', {
@@ -194,7 +194,7 @@ export default function AppointmentForm({
       <button
         type="submit"
         className={[
-          'w-full rounded-full bg-[#86b2c2] hover:bg-[#95c0cf] active:scale-[0.99] px-5 text-[14px] font-semibold text-[#113137] shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_2px_6px_rgba(8,26,30,0.18)] transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80',
+          'w-full rounded-full bg-[#86b2c2] hover:bg-[#95c0cf] active:scale-[0.99] px-5 text-[14px] font-semibold text-[#113137] shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_2px_6px_rgba(8,26,30,0.18)] transition-transform duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80',
           compact ? 'mt-2 h-[48px]' : 'mt-3 h-[50px]',
         ].join(' ')}
       >
