@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-canvas: #f8fcfc;
+  --color-aqua-soft: #dcecef;
+  --color-pine: #1a474e;
+  --color-slate-ink: #162a2d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-slate-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Ensure native date picker calendar icon displays brightly inside dark teal forms */
+  input[type='date'].dark-date-input {
+    color-scheme: dark;
+  }
+
+  input[type='date'].dark-date-input::-webkit-calendar-picker-indicator {
+    opacity: 0.85;
+    cursor: pointer;
+    filter: brightness(0) invert(1);
+    width: 17px;
+    height: 17px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle fade-in for interactive testimonial switches */
+@keyframes storyFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-story-fade {
+  animation: storyFade 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Layered medical folder & report animation loops (disabled for reduced motion) */
+@keyframes folderFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0) rotate(-0.7deg);
+  }
+}
+
+@keyframes folderBackFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 2px, 0) rotate(0.4deg);
+  }
+}
+
+@keyframes reportDriftFront {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2.5deg);
+  }
+  50% {
+    transform: translate3d(0, -11px, 0) rotate(-1.3deg);
+  }
+}
+
+@keyframes reportDriftMid {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(4.4deg);
+  }
+}
+
+@keyframes reportDriftBack {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(7.5deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(9.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-folder-front {
+    animation: folderFloat 7.2s ease-in-out infinite;
+    will-change: transform;
+  }
+  .animate-folder-back {
+    animation: folderBackFloat 7.2s ease-in-out infinite;
+    will-change: transform;
+  }
+  .animate-report-front {
+    animation: reportDriftFront 6.4s ease-in-out infinite;
+    will-change: transform;
+  }
+  .animate-report-mid {
+    animation: reportDriftMid 7.8s ease-in-out -1.4s infinite;
+    will-change: transform;
+  }
+  .animate-report-back {
+    animation: reportDriftBack 8.6s ease-in-out -2.6s infinite;
+    will-change: transform;
+  }
+}
